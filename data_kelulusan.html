@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Pendaftaran</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d47a1, #42a5f5);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+    }
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 20px auto;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+    th {
+      background-color: rgba(255,255,255,0.2);
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    tr:nth-child(even) {
+      background-color: rgba(255,255,255,0.1);
+    }
+    tr:hover {
+      background-color: rgba(255,255,255,0.2);
+      transition: 0.3s;
+    }
+    @media(max-width: 600px){
+      table, th, td {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>📋 Data Pendaftaran Mahasiswa</h1>
+  <div class="container">
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Nama Lengkap</th>
+          <th>Nomor Induk</th>
+          <th>Jurusan</th>
+          <th>Tanggal</th>
+          <th>Tempat</th>
+          <th>Sesi</th>
+          <th>Informasi Kontak</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const sheetURL = "https://script.google.com/macros/s/AKfycbxqnZxQjvXVHRLc9xQs4TJAnqxXfjFEmH4mAdiQjvDSPALAOZE0kViuwvjZValtsTi3WA/exec";
+
+    async function loadData() {
+      try {
+        const response = await fetch(sheetURL);
+        const data = await response.json();
+
+        const tbody = document.querySelector("#dataTable tbody");
+        data.forEach(row => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row['Timestamp'] || ''}</td>
+            <td>${row['Nama Lengkap'] || ''}</td>
+            <td>${row['Nomor Induk'] || ''}</td>
+            <td>${row['Jurusan'] || ''}</td>
+            <td>${row['Tanggal'] || ''}</td>
+            <td>${row['Tempat'] || ''}</td>
+            <td>${row['Sesi'] || ''}</td>
+            <td>${row['Informasi Kontak'] || ''}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error("Gagal memuat data:", err);
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
